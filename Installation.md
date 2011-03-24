@@ -1,10 +1,10 @@
 First, you have to root your nook. This used to be simple, but got more and more difficult with new nook revisions.
-My nook had firmware 1.5
+My nook had firmware 1.5, which i could not downgrade to 1.4 using the power button pressing procedure, and a post 
+10030 serial number. The following instructions are copied from [[http://nookdevs.com/Rooting_1.5_on_any_hardware]], cleaned up and improved.
 
-[[http://nookdevs.com/Rooting_1.5_on_any_hardware]]
 This method of rooting works for software v1.5, on the newest nook hardware revision. It is also known to work on 1.4 and some older hardware revisions. Unlike the other rooting methods, this one involves an element of luck -- it takes advantage of a memory-corrupting bug in the web browser, and its success depends on the current contents of the memory which depends on more variables than we can control. As such, the method requires a little bit of patience.
 
-== Preparation ==
+# Preparation
 
 You will need to install the official [http://developer.android.com/sdk/index.html Android platform tools] to get the <tt>adb</tt> Android remote-control software. You don't have to install any of the other SDK components, only the latest revision of the platform tools.
 
