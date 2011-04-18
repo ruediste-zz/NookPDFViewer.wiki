@@ -2,38 +2,43 @@ First, you have to root your nook. This used to be simple, but got more and more
 My nook had firmware 1.5, which i could not downgrade to 1.4 using the power button pressing procedure, and a post 
 10030 serial number. The following instructions are copied from [[http://nookdevs.com/Rooting_1.5_on_any_hardware]], cleaned up and improved.
 
+***
+
 This method of rooting works for software v1.5, on the newest nook hardware revision. It is also known to work on 1.4 and some older hardware revisions. Unlike the other rooting methods, this one involves an element of luck -- it takes advantage of a memory-corrupting bug in the web browser, and its success depends on the current contents of the memory which depends on more variables than we can control. As such, the method requires a little bit of patience.
 
 # Preparation
 
-You will need to install the official [http://developer.android.com/sdk/index.html Android platform tools] to get the <tt>adb</tt> Android remote-control software. You don't have to install any of the other SDK components, only the latest revision of the platform tools.
+You will need to install the official [http://developer.android.com/sdk/index.html Android platform tools] to get the **adb** Android remote-control software. You don't have to install any of the other SDK components, only the latest revision of the platform tools.
 
-Your nook needs to be connected to a wireless access point, and the PC that you installed <tt>adb</tt> on must have direct (non-firewalled) access to the nook's IP address in order to make an <tt>adb</tt> connection. Find out what your nook's current IP address is by going into the Wi-fi configuration and selecting the wireless network you're currently connected to. You will need this IP address for the next step.
+Your nook needs to be connected to a wireless access point, and the PC that you installed **adb** on must have direct (non-firewalled) access to the nook's IP address in order to make an **adb** connection. Find out what your nook's current IP address is by going into the Wi-fi configuration and selecting the wireless network you're currently connected to. You will need this IP address for the next step.
 
-== Enabling adbd ==
+# Enabling adbd 
 
-This is the part that requires some persistence. Open the nook's web browser and navigate to the web site [http://goonies.be/~neilk/adbd.html http://goonies.be/~neilk/adbd.html]. (You can also download this HTML file, save it on your SD card, and navigate to <tt>file://system/media/sdcard/adbd.html</tt>.)
+This is the part that requires some persistence. Open the nook's web browser and navigate to the web site
+[[adb.html || NookPDFViewer/adbd.html]] 
+[http://goonies.be/~neilk/adbd.html](http://goonies.be/~neilk/adbd.html). (You can also download this HTML file, save it on your SD card, and navigate to **file://system/media/sdcard/adbd.html**. A copy is located in the git repository.)
 
-When you load this web page, the browser will crash. (It may automatically reload itself a few times first.) When it crashes, it 'might' enable <tt>adbd</tt>. Try to make a connection, by running the following command on your PC (from a command shell -- <tt>adb</tt> has no GUI at the moment):
+When you load this web page, the browser will crash. (It may automatically reload itself a few times first.) When it crashes, it 'might' enable **adbd**. Try to make a connection, by running the following command on your PC (from a command shell -- **adb** has no GUI at the moment):
 
- adb connect <nook's IP>
+    adb connect <nook's IP>
 
 One of two things will happen:
 
-# You will get the message 'unable to connect to <ip address>:5555'. In this case, restart your web browser and load the web page again (from the history). You may have to do this a dozen times or more, so keep at it!
-# You will get the message 'connected to <ip address>:5555'. Success!
+* You will get the message 'unable to connect to <ip address>:5555'. In this case, restart your web browser and load the web page again (from the history). You may have to do this a dozen times or more, so keep at it! (You can also navigate to http://goonies.be/~neilk/, set a bookmark, and edit the bookmark to point to 
+http://goonies.be/~neilk/adbd.html). It is not unusual that you have to repeat this step more than 10 times, but it's usually less than 30 times.
+* You will get the message 'connected to <ip address>:5555'. Success!
 
 == Getting root access ==
 
-You got the web browser to launch <tt>adbd</tt> and now you have a higher level of access to your nook; but you only have the privilege level of the web browser's user, <tt>system</tt>. To install software and to to start <tt>adbd</tt> when the nook reboots, you'll need to get root access. I
+You got the web browser to launch **adbd* and now you have a higher level of access to your nook; but you only have the privilege level of the web browser's user, **system**. To install software and to to start **adbd** when the nook reboots, you'll need to get root access.
 
-You can download just what you need here on the wiki: [[File:Rageagainstthecage.zip]]. This zip file contains a file called <tt>ratc.bin</tt>. According to the author's instructions, this is how you use it:
+You can download just what you need here on the wiki: [[foo|NookPDFViewer/Rageagainstthecage.zip]]. This zip file contains a file called <tt>ratc.bin</tt>. According to the author's instructions, this is how you use it:
 
- adb push ratc.bin /sqlite_stmt_journals
- adb shell
- $ cd /sqlite_stmt_journals
- $ /system/bin/chmod 0777 ./ratc.bin
- $ ./ratc.bin
+    adb push ratc.bin /sqlite_stmt_journals
+    adb shell
+    $ cd /sqlite_stmt_journals
+    $ /system/bin/chmod 0777 ./ratc.bin
+    $ ./ratc.bin
 (several lines of output follow -- don't do anything, a few seconds later <tt>adb</tt> will disconnect you)
  adb kill-server
  adb connect <nook IP>
