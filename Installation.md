@@ -8,7 +8,7 @@ This method of rooting works for software v1.5, on the newest nook hardware revi
 
 # Preparation
 
-You will need to install the official [http://developer.android.com/sdk/index.html Android platform tools] to get the **adb** Android remote-control software. You don't have to install any of the other SDK components, only the latest revision of the platform tools.
+You will need to install the official [Android platform tools](https://developer.android.com/studio/releases/platform-tools) to get the **adb** Android remote-control software. You don't have to install any of the other SDK components, only the latest revision of the platform tools.
 
 Your nook needs to be connected to a wireless access point, and the PC that you installed **adb** on must have direct (non-firewalled) access to the nook's IP address in order to make an **adb** connection. Find out what your nook's current IP address is by going into the Wi-fi configuration and selecting the wireless network you're currently connected to. You will need this IP address for the next step.
 
